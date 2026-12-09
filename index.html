@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PIB Trimestral de México · Cuentas Nacionales</title>
+  <meta name="description" content="Tablero del Producto Interno Bruto trimestral de México con datos de INEGI: crecimiento, actividades económicas y tabulados. Diseño editorial cálido.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>
+    // Apply a saved theme before paint; the light paper is the default.
+    try {
+      var saved = localStorage.getItem("pib-theme");
+      if (saved === "dark" || saved === "light") document.documentElement.dataset.theme = saved;
+    } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="masthead">
+    <div class="wrap masthead__top">
+      <div class="brand">
+        <span class="brand__mark" aria-hidden="true"></span>
+        <div>
+          <p class="brand__name">Cuentas Nacionales</p>
+          <p class="brand__sub">México · Producto Interno Bruto Trimestral</p>
+        </div>
+      </div>
+      <div class="masthead__meta">
+        <p class="masthead__date">Actualizado el <time datetime="2026-11-23">23 de noviembre de 2026</time></p>
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-pressed="false" aria-label="Cambiar a tema oscuro">
+          <span class="theme-toggle__icon" aria-hidden="true">◐</span>
+          <span class="theme-toggle__text">Tema</span>
+        </button>
+      </div>
+    </div>
+    <nav class="nav wrap" aria-label="Secciones del tablero">
+      <a href="#panorama" aria-current="page">Panorama</a>
+      <a href="#actividades">Actividades</a>
+      <a href="#tabulado">Tabulado</a>
+      <a href="#ficha">Ficha del dato</a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero wrap" id="panorama">
+      <div class="hero__copy">
+        <p class="kicker">Producto Interno Bruto · Tercer trimestre de 2026</p>
+        <h1 id="headline">El PIB mexicano acelera a 3.3% anual en el tercer trimestre</h1>
+        <p class="deck" id="deck">El mayor avance desde el tercer trimestre de 2023. Los servicios y la industria sostuvieron el crecimiento, mientras las actividades primarias se recuperaron. En lo que va de 2026, la economía acumula un alza de 1.9%.</p>
+        <p class="byline">Datos: INEGI · Cifras preliminares del 3T 2026</p>
+      </div>
+
+      <aside class="hero-figure" aria-labelledby="hero-label">
+        <div class="hero-figure__rule" aria-hidden="true"></div>
+        <p class="hero-figure__label" id="hero-label">Crecimiento anual del PIB real</p>
+        <p class="hero-figure__value" id="hero-value">3.3<span>%</span></p>
+        <p class="hero-figure__delta" id="hero-delta"><span class="delta-up">▲ +1.1 pp</span> frente al 2T 2026</p>
+        <div class="hero-figure__chart" id="hero-spark" aria-hidden="true"></div>
+        <p class="hero-figure__caption">Últimos 12 trimestres · variación anual</p>
+      </aside>
+    </section>
+
+    <section class="kpis wrap" aria-label="Cifras clave del trimestre">
+      <article class="kpi">
+        <p class="kpi__label">PIB real anualizado</p>
+        <div class="kpi__row">
+          <p class="kpi__value" id="kpi-real">26.41</p>
+        </div>
+        <p class="kpi__unit">billones de pesos de 2018</p>
+        <p class="kpi__delta" id="kpi-real-delta"><span class="delta-up">▲ +3.3%</span> vs 3T 2025</p>
+      </article>
+
+      <article class="kpi">
+        <p class="kpi__label">Acumulado enero–septiembre</p>
+        <div class="kpi__row">
+          <p class="kpi__value" id="kpi-ytd">+1.9%</p>
+        </div>
+        <p class="kpi__unit">variación anual del PIB real</p>
+        <p class="kpi__delta" id="kpi-ytd-delta"><span class="delta-up">▲ +1.6 pp</span> vs el mismo periodo de 2025</p>
+      </article>
+
+      <article class="kpi">
+        <p class="kpi__label">PIB nominal anualizado</p>
+        <div class="kpi__row">
+          <p class="kpi__value" id="kpi-nominal">38.41</p>
+        </div>
+        <p class="kpi__unit">billones de pesos corrientes</p>
+        <p class="kpi__delta" id="kpi-nominal-delta"><span class="delta-up">▲ +6.8%</span> vs 3T 2025</p>
+      </article>
+    </section>
+
+    <div class="wrap stack">
+      <section class="grid-main" aria-label="Serie histórica y estructura del PIB">
+        <article class="card card--chart card--growth" id="crecimiento">
+          <header class="card__head">
+            <div>
+              <p class="card__kicker">Serie histórica</p>
+              <h2 class="card__title">Crecimiento anual del PIB real</h2>
+              <p class="card__sub">Variación porcentual anual, 1981–2026</p>
+            </div>
+            <button class="data-toggle" type="button" data-table="growth-table" aria-expanded="false" aria-controls="growth-table">Datos</button>
+          </header>
+          <div class="chart chart--growth" id="growth-chart" role="group" aria-label="Gráfica de líneas del crecimiento anual del PIB real de México, 1981 a 2026">
+            <p class="sr-only">Serie anual del PIB real. En el tercer trimestre de 2026 creció 3.3%. Las bandas sombreadas marcan las crisis de 1995, 2009 y 2020.</p>
+          </div>
+          <div class="chart-table" id="growth-table" hidden></div>
+          <footer class="card__foot">
+            <span>Las bandas sombreadas marcan las recesiones de 1995, 2009 y 2020.</span>
+          </footer>
+        </article>
+
+        <article class="card card--figure" id="estructura">
+          <header class="card__head">
+            <div>
+              <p class="card__kicker">Estructura</p>
+              <h2 class="card__title">De qué está hecho el PIB</h2>
+              <p class="card__sub">Participación por actividad, 3T 2026</p>
+            </div>
+            <button class="data-toggle" type="button" data-table="composition-table" aria-expanded="false" aria-controls="composition-table">Datos</button>
+          </header>
+          <figure class="segbar-figure" id="composition-figure" aria-label="Barra segmentada de la estructura porcentual del PIB por actividad económica">
+            <div class="segbar" id="segbar" role="group" aria-label="Composición porcentual del PIB"></div>
+            <ul class="seglegend" id="seglegend"></ul>
+            <p class="figure-insight" id="composition-insight">Más de seis de cada diez pesos del PIB son terciarios.</p>
+            <figcaption class="figure-note">Los impuestos netos completan el PIB. Participaciones exactas en «Datos».</figcaption>
+          </figure>
+          <div class="chart-table" id="composition-table" hidden></div>
+          <footer class="card__foot">
+            <span>Calculada con valores corrientes; las participaciones también reflejan los precios.</span>
+          </footer>
+        </article>
+      </section>
+
+      <section class="grid-secondary" id="actividades" aria-label="Actividades económicas">
+        <article class="card card--chart" id="sectores">
+          <header class="card__head">
+            <div>
+              <p class="card__kicker">Motores del trimestre</p>
+              <h2 class="card__title">Quién empujó el crecimiento</h2>
+              <p class="card__sub">Contribución al crecimiento anual, puntos porcentuales · 3T 2026</p>
+            </div>
+            <button class="data-toggle" type="button" data-table="sectors-table" aria-expanded="false" aria-controls="sectors-table">Datos</button>
+          </header>
+          <div class="legend legend--inline" aria-label="Significado del color">
+            <span class="legend__item"><span class="legend__swatch legend__swatch--pos" aria-hidden="true"></span>Sumó</span>
+            <span class="legend__item"><span class="legend__swatch legend__swatch--neg" aria-hidden="true"></span>Restó</span>
+          </div>
+          <div class="chart chart--sectors" id="sectors-chart" role="group" aria-label="Gráfica de barras horizontales con la contribución de cada actividad al crecimiento del PIB en el tercer trimestre de 2026">
+            <p class="sr-only">Las actividades con mayor contribución positiva al crecimiento fueron comercio, construcción y manufacturas. El total es 3.3 puntos porcentuales.</p>
+          </div>
+          <div class="chart-table" id="sectors-table" hidden></div>
+          <footer class="card__foot" id="sectors-foot">
+            <span>Contribución en puntos porcentuales al crecimiento anual del PIB.</span>
+          </footer>
+        </article>
+      </section>
+
+      <section class="grid-table" id="tabulado" aria-label="Tabulado trimestral y ficha metodológica">
+        <article class="card card--table">
+          <header class="card__head">
+            <div>
+              <p class="card__kicker">Tabulado</p>
+              <h2 class="card__title">Los últimos ocho trimestres</h2>
+              <p class="card__sub">Niveles anualizados, variaciones y deflactor</p>
+            </div>
+            <a class="text-link" href="data/pib_trimestral.csv" download>Descargar CSV ↓</a>
+          </header>
+          <div class="table-scroll">
+            <table class="data-table" id="quarters-table">
+              <caption class="sr-only">PIB trimestral de México, últimos ocho trimestres</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Trimestre</th>
+                  <th scope="col" class="num">PIB real<small>billones de $ de 2018</small></th>
+                  <th scope="col" class="num">Var. anual</th>
+                  <th scope="col" class="num">Var. trimestral</th>
+                  <th scope="col" class="num">PIB nominal<small>billones de $ corrientes</small></th>
+                  <th scope="col" class="num">Deflactor<small>var. anual</small></th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <footer class="card__foot">
+            <span>La variación trimestral se calcula sobre la serie original y no está ajustada por estacionalidad.</span>
+            <span class="table-hint">Desliza la tabla para ver todas las columnas →</span>
+          </footer>
+        </article>
+
+        <aside class="side-note" id="ficha" aria-labelledby="ficha-title">
+          <p class="side-note__kicker">Ficha del dato</p>
+          <h2 class="side-note__title" id="ficha-title">Cómo leer este tablero</h2>
+          <dl class="side-note__list">
+            <div>
+              <dt>Fuente</dt>
+              <dd>Archivo <em>tabulados_PIBT</em> del INEGI: Sistema de Cuentas Nacionales de México, Producto Interno Bruto Trimestral, año base 2018. Sin fuentes externas.</dd>
+            </div>
+            <div>
+              <dt>Último dato</dt>
+              <dd>3T 2026, cifras preliminares. Actualización del 23 de noviembre de 2026.</dd>
+            </div>
+            <div>
+              <dt>Unidad</dt>
+              <dd>Millones de pesos anualizados. Un billón equivale a un millón de millones.</dd>
+            </div>
+            <div>
+              <dt>Nota</dt>
+              <dd>Las series son originales. Las variaciones trimestrales no están ajustadas por estacionalidad; las anuales sí permiten comparar el pulso económico.</dd>
+            </div>
+          </dl>
+          <a class="button" href="data/pib_trimestral.csv" download>Descargar el tabulado completo <span aria-hidden="true">↓</span></a>
+          <p class="side-note__stamp">Corte editorial: 9 de diciembre de 2026</p>
+        </aside>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap site-footer__grid">
+      <div>
+        <p class="site-footer__title">Cuentas Nacionales</p>
+        <p>Un tablero editorial sobre el Producto Interno Bruto trimestral de México, construido únicamente con el archivo <em>tabulados_PIBT</em> del INEGI.</p>
+      </div>
+      <div>
+        <p class="site-footer__label">Diseño</p>
+        <p>Inspirado en la prensa financiera: papel cálido, tipografía con serifas, reglas finas y el dato como protagonista.</p>
+      </div>
+      <div>
+        <p class="site-footer__label">Datos</p>
+        <p>INEGI · PIB Trimestral, año base 2018.<br>Actualización: 23 de noviembre de 2026.</p>
+      </div>
+    </div>
+    <div class="wrap site-footer__bottom">
+      <p>Elaborado con datos públicos. Las cifras preliminares pueden ser revisadas por el INEGI.</p>
+      <a href="#panorama">Volver arriba ↑</a>
+    </div>
+  </footer>
+
+  <noscript>
+    <p class="noscript">Este tablero necesita JavaScript para dibujar las gráficas. Los datos también están disponibles en <a href="data/pib_trimestral.csv">el CSV descargable</a>.</p>
+  </noscript>
+
+  <script src="data/pib-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
